@@ -17,6 +17,11 @@ public sealed class GSVNexusDbContext(DbContextOptions<GSVNexusDbContext> option
     public DbSet<DmsProjectRole> DmsProjectRoles => Set<DmsProjectRole>();
     public DbSet<DmsDelegation> DmsDelegations => Set<DmsDelegation>();
     public DbSet<DmsNotification> DmsNotifications => Set<DmsNotification>();
+    public DbSet<DmsIncomingInvoice> DmsIncomingInvoices => Set<DmsIncomingInvoice>();
+    public DbSet<Partner> Partners => Set<Partner>();
+    public DbSet<DmsLocalUser> DmsLocalUsers => Set<DmsLocalUser>();
+    public DbSet<DmsLocalUserApplicationPermission> DmsLocalUserApplicationPermissions =>
+        Set<DmsLocalUserApplicationPermission>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -157,6 +162,78 @@ public sealed class GSVNexusDbContext(DbContextOptions<GSVNexusDbContext> option
             entity.Property(item => item.Id).HasDefaultValueSql("NEWSEQUENTIALID()");
             entity.HasIndex(item => new { item.Recipient, item.IsRead });
             entity.HasIndex(item => item.DueAt);
+        });
+
+        modelBuilder.Entity<DmsIncomingInvoice>(entity =>
+        {
+            entity.ToTable("DmsIncomingInvoices");
+            entity.HasKey(item => item.Id);
+            entity.Property(item => item.Id).HasDefaultValueSql("NEWSEQUENTIALID()");
+            entity.Property(item => item.NetAmount).HasPrecision(18, 2);
+            entity.Property(item => item.VatAmount).HasPrecision(18, 2);
+            entity.Property(item => item.GrossAmount).HasPrecision(18, 2);
+            entity.Property(item => item.PaidAmount).HasPrecision(18, 2);
+            entity.HasIndex(item => item.Status);
+            entity.HasIndex(item => item.SupplierOib);
+            entity.HasIndex(item => item.ProjectCode);
+            entity.HasIndex(item => item.DueDate);
+            entity.HasIndex(item => new { item.SupplierOib, item.InvoiceNumber });
+            entity.HasIndex(item => item.PartnerId);
+            entity.HasIndex(item => item.AssignedToUserId);
+
+            entity.HasOne(item => item.Partner)
+                .WithMany()
+                .HasForeignKey(item => item.PartnerId)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne<DmsLocalUser>()
+                .WithMany()
+                .HasForeignKey(item => item.AssignedToUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(item => item.DmsCategory)
+                .WithMany()
+                .HasForeignKey(item => item.DmsCategoryId)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(item => item.DmsDocument)
+                .WithMany()
+                .HasForeignKey(item => item.DmsDocumentId)
+                .OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(item => item.DmsCase)
+                .WithMany()
+                .HasForeignKey(item => item.DmsCaseId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<DmsLocalUser>(entity =>
+        {
+            entity.ToTable("DmsLocalUsers");
+            entity.HasKey(item => item.Id);
+            entity.Property(item => item.Id).HasDefaultValueSql("NEWSEQUENTIALID()");
+            entity.HasIndex(item => item.UserName).IsUnique();
+            entity.Property(item => item.IsActive).HasDefaultValue(true);
+        });
+
+        modelBuilder.Entity<Partner>(entity =>
+        {
+            entity.ToTable("Partners");
+            entity.HasKey(item => item.Id);
+            entity.Property(item => item.Id).HasDefaultValueSql("NEWSEQUENTIALID()");
+            entity.Property(item => item.Country).HasDefaultValue("Hrvatska");
+            entity.Property(item => item.IsActive).HasDefaultValue(true);
+            entity.HasIndex(item => item.Name);
+            entity.HasIndex(item => item.TaxNumber)
+                .IsUnique()
+                .HasFilter("[TaxNumber] IS NOT NULL");
+        });
+
+        modelBuilder.Entity<DmsLocalUserApplicationPermission>(entity =>
+        {
+            entity.ToTable("DmsLocalUserApplicationPermissions");
+            entity.HasKey(item => new { item.UserId, item.ApplicationKey });
+            entity.Property(item => item.ApplicationKey).HasMaxLength(100);
+            entity.HasOne(item => item.User)
+                .WithMany(user => user.ApplicationPermissions)
+                .HasForeignKey(item => item.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

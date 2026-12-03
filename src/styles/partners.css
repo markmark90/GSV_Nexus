@@ -1,0 +1,227 @@
+.partners-page-heading,
+.partners-content-layout,
+.partners-alert {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.partners-page-description {
+  color: #8491a3;
+  font-size: 12px !important;
+  margin-top: 6px !important;
+}
+
+.partners-alert {
+  margin-bottom: 14px;
+}
+
+.partners-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.partners-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.partners-list-card {
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(35, 48, 72, .025) !important;
+}
+
+.partners-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.partners-list-title {
+  color: #2b3a4d;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+.partners-list-description,
+.partners-table-contact {
+  color: #8491a3 !important;
+  font-size: 11px !important;
+}
+
+.partners-search {
+  width: min(260px, 100%);
+}
+
+.partners-loading {
+  display: grid;
+  min-height: 120px;
+  place-items: center;
+}
+
+.partners-table-name {
+  color: #2b3a4d;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+
+.partners-table-contact {
+  line-height: 1.6 !important;
+}
+
+.partners-empty {
+  padding: 18px 4px;
+  color: #8491a3;
+  text-align: center;
+  font-size: 12px !important;
+}
+
+.partners-form-card {
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(35, 48, 72, .025) !important;
+}
+
+.partners-form-title {
+  padding: 20px 24px 0;
+}
+
+.partners-form-title h2 {
+  color: #2b3a4d;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.partners-form-title p {
+  color: #8491a3;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.partners-form-section {
+  padding: 22px 24px;
+}
+
+.partners-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.partners-section-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: #4771c6;
+}
+
+.partners-section-icon.contact {
+  background: #eaf7f1;
+  color: #39966f;
+}
+
+.partners-section-icon svg {
+  width: 20px;
+}
+
+.partners-section-heading h2 {
+  color: #2b3a4d;
+  font-size: 13px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.partners-section-heading p {
+  color: #909baa;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.partners-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.partners-field-grid .MuiInputLabel-root,
+.partners-form-section > .MuiFormControl-root .MuiInputLabel-root {
+  font-size: 12px;
+}
+
+.partners-field-grid .MuiInputBase-root,
+.partners-form-section > .MuiFormControl-root .MuiInputBase-root {
+  font-size: 13px;
+}
+
+.partners-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: #fafbfd;
+}
+
+.partners-form-actions .primary-action,
+.partners-form-actions .secondary-action {
+  min-width: 145px;
+}
+
+@media (max-width: 600px) {
+  .partners-page-heading,
+  .partners-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .partners-search {
+    width: 100%;
+  }
+
+  .partners-form-title {
+    padding: 18px 16px 0;
+  }
+
+  .partners-form-section {
+    padding: 18px 16px;
+  }
+
+  .partners-field-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .partners-form-actions {
+    flex-direction: column-reverse;
+    padding: 14px 16px;
+  }
+
+  .partners-form-actions .primary-action,
+  .partners-form-actions .secondary-action {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .partners-content-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(440px, 0.85fr);
+    align-items: start;
+  }
+}

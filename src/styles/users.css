@@ -1,0 +1,102 @@
+.users-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1120px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px !important;
+}
+
+.users-summary-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: #4771c6;
+}
+
+.users-summary-count {
+  color: #27364a;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+}
+
+.users-summary-label {
+  color: #8995a7;
+  font-size: 10px !important;
+  margin-top: 3px !important;
+}
+
+.users-summary-help {
+  max-width: 520px;
+  margin-left: auto !important;
+  color: #78869a;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+.users-table-card {
+  max-width: 1120px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px !important;
+}
+
+.users-table-heading {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.users-name {
+  color: #28374a;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.users-username {
+  color: #96a0ae;
+  font-size: 10px !important;
+  margin-top: 2px !important;
+}
+
+.users-access-summary {
+  max-width: 360px;
+  color: #64748b !important;
+  font-size: 11px !important;
+}
+
+.users-loading,
+.users-empty {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  color: #8995a7;
+  font-size: 12px !important;
+}
+
+@media (max-width: 700px) {
+  .users-summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .users-summary-help {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0 !important;
+  }
+
+  .users-table-card .MuiTable-root {
+    min-width: 760px;
+  }
+}

@@ -1,0 +1,98 @@
+.home-page-heading {
+  align-items: flex-start;
+  margin-bottom: 26px;
+}
+
+.home-page-subtitle {
+  color: #8491a3;
+  font-size: 13px !important;
+  margin-top: 7px !important;
+}
+
+.home-workspace {
+  max-width: 1188px;
+  margin: 0 auto;
+}
+
+.home-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.home-module-card {
+  min-height: 168px;
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(35, 48, 72, .025) !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.home-module-card.clickable:hover {
+  border-color: #ccd9ea !important;
+  box-shadow: 0 8px 20px rgba(35, 48, 72, .08) !important;
+}
+
+.home-module-card-content,
+.home-module-card-action {
+  width: 100%;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 18px !important;
+  text-align: left;
+}
+
+.home-module-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.home-module-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.tone-blue .home-module-icon { background: #edf3ff; color: #4771c6; }
+.tone-green .home-module-icon { background: #eaf7f1; color: #39966f; }
+.tone-violet .home-module-icon { background: #f2effc; color: #7c62b7; }
+.tone-orange .home-module-icon { background: #fff3e9; color: #dd8450; }
+.tone-slate .home-module-icon { background: #eef2f6; color: #65768c; }
+
+.home-module-copy {
+  margin-top: 13px;
+}
+
+.home-module-copy h2 {
+  color: #27364a;
+  font-size: 14px;
+  font-weight: 780;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+.home-module-copy > p {
+  max-width: 250px;
+  color: #969fad;
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.home-empty-card {
+  padding: 22px;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: #738196;
+}
+
+.home-empty-card p {
+  font-size: 12px;
+}

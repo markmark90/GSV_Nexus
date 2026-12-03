@@ -1,0 +1,65 @@
+@media (max-width:1180px) {
+  .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-grid { grid-template-columns: minmax(0,1.35fr) minmax(260px,.65fr); }
+  .dms-layout { grid-template-columns: 190px minmax(0,1fr); }
+  .dms-table-row { grid-template-columns: minmax(220px,2fr) minmax(120px,1fr) 82px 90px 28px; }
+  .dms-lifecycle { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px 0; }
+}
+@media (max-width:900px) {
+  .main-shell { margin-left: 0; }
+  .toolbar { padding: 0 18px !important; }
+  .search-box { width: min(480px,58%); }
+  .profile-copy,.top-divider,.profile-button .MuiSvgIcon-root { display: none; }
+  .content { padding: 24px 18px 36px; }
+  .home-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-grid,.bottom-grid { grid-template-columns: 1fr; }
+  .activity-card { min-height: auto; }
+  .dms-layout { grid-template-columns: 1fr; }
+  .dms-inbox-layout { grid-template-columns: 1fr; }
+  .dms-sidebar { min-height: auto; }
+  .dms-inbox-queue,.dms-inbox-assignment { min-height: 0; }
+  .dms-category-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .storage-block { display: none; }
+}
+@media (max-width:600px) {
+  .topbar,.toolbar { height: 68px; }
+  .launcher-brand { width: 78px; flex-basis: 78px; }
+  .launcher-brand .brand-mark { flex-basis: 78px; }
+  .launcher-brand > div:last-child { display: none; }
+  .search-box { width: auto; flex: 1; }
+  .search-shortcut,.top-icon:first-of-type { display: none; }
+  .profile-button { min-width: 38px !important; }
+  .module-grid { grid-template-columns: 1fr; }
+  .home-module-grid { grid-template-columns: 1fr; }
+  .home-page-heading { gap: 12px; }
+  .home-page-subtitle { font-size: 11px !important; }
+  .page-heading { align-items: flex-end; }
+  .page-heading h1 { font-size: 21px; }
+  .primary-action { width: 40px; min-width: 40px !important; padding: 0 !important; }
+  .primary-action .MuiButton-startIcon { margin: 0; }
+  .finance-card { padding-left: 14px; padding-right: 14px; }
+  .summary-value { font-size: 16px !important; }
+  .chart-labels span:nth-child(even) { display: none; }
+  .quick-links { grid-template-columns: 1fr; }
+  .dms-category-list { grid-template-columns: 1fr; }
+  .dms-inbox-form { grid-template-columns: 1fr; }
+  .dms-inbox-ocr-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dms-inbox-actions { flex-wrap: wrap; }
+  .dms-stats { grid-template-columns: 1fr; }
+  .dms-lifecycle { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .dms-table-toolbar { height: auto; gap: 8px; }
+  .dms-filter-search { width: 100%; }
+  .dms-table-toolbar > .MuiStack-root { display: none; }
+  .dms-table-row { grid-template-columns: minmax(0,1fr) 82px 28px; }
+  .dms-table-row > :nth-child(2),
+  .dms-table-row > :nth-child(3),
+  .dms-table-head > :nth-child(2),
+  .dms-table-head > :nth-child(3) { display: none; }
+  .dms-table-row { padding-left: 10px; padding-right: 10px; }
+  .dms-table-footer { flex-direction: column; height: auto; gap: 8px; }
+  .invoice-preview-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invoice-preview-frame { min-height: 300px; }
+  .back-to-apps { flex-basis: 38px; width: 38px; padding: 0 !important; justify-content: center !important; }
+  .back-to-apps .MuiTypography-root { display: none; }
+}

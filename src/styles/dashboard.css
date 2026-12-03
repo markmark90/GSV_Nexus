@@ -1,0 +1,62 @@
+.module-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 14px; }
+.module-card { min-height: 92px; display: flex; align-items: center; border: 1px solid var(--border) !important; border-radius: 9px !important; padding: 16px; box-shadow: 0 2px 8px rgba(35,48,72,.025) !important; }
+.module-icon { width: 45px; height: 45px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 9px; margin-right: 12px; }
+.module-icon svg { width: 21px; }
+.module-icon.blue { background: #edf3ff; color: #4771c6; }
+.module-icon.orange { background: #fff3e9; color: #dd8450; }
+.module-icon.green { background: #eaf7f1; color: #39966f; }
+.module-icon.violet { background: #f2effc; color: #7c62b7; }
+.module-title { color: #27364a; font-size: 12px !important; font-weight: 780 !important; margin-bottom: 4px !important; }
+.module-text { color: #97a1af; font-size: 9px !important; white-space: nowrap; }
+.card-arrow { margin-left: auto !important; color: #b0b8c4 !important; width: 28px; height: 28px; }
+.card-arrow svg { width: 17px; }
+
+.dashboard-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(280px,.85fr); gap: 14px; margin-bottom: 14px; }
+.finance-card,.activity-card,.task-card,.quick-card { border: 1px solid var(--border) !important; border-radius: 9px !important; box-shadow: 0 2px 8px rgba(35,48,72,.025) !important; }
+.finance-card { min-height: 390px; padding: 20px 22px 14px; }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; }
+.card-title { color: #29384a; font-size: 12px !important; font-weight: 780 !important; line-height: 1.3 !important; }
+.card-subtitle { color: #a2aaba; font-size: 9px !important; margin-top: 4px !important; }
+.period-button { height: 31px; color: #7b8696 !important; background: #f8fafc !important; border: 1px solid #edf0f4 !important; border-radius: 6px !important; text-transform: none !important; font-size: 9px !important; padding: 0 8px 0 10px !important; }
+.period-button svg { width: 14px; }
+.chart-summary { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 18px; }
+.summary-label { color: #9aa4b2; font-size: 9px !important; margin-bottom: 3px !important; }
+.summary-value { color: #25374c; font-size: 20px !important; font-weight: 760 !important; letter-spacing: -.4px; }
+.trend-chip { height: 27px; display: flex; align-items: center; gap: 4px; border-radius: 5px; background: #edf8f3; color: #3c9b75; font-size: 9px; font-weight: 750; padding: 0 8px; margin-bottom: 3px; }
+.trend-chip svg { width: 13px; }
+.chart { height: 230px; margin-top: 2px; position: relative; }
+.chart svg { width: 100%; height: 205px; overflow: visible; }
+.grid-lines line { stroke: #edf1f5; stroke-width: 1; stroke-dasharray: 4 5; }
+.income-area { fill: rgba(78,126,200,.06); }
+.income-line { fill: none; stroke: #4d79bd; stroke-width: 2.2; stroke-linecap: round; }
+.expense-line { fill: none; stroke: #d5a66f; stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.chart-dots circle { fill: #fff; stroke: #4d79bd; stroke-width: 2; }
+.chart-labels { position: absolute; left: 3.5%; right: 1.5%; bottom: 5px; display: flex; justify-content: space-between; color: #a4adba; font-size: 8px; }
+.chart-legend { color: #8993a2; font-size: 9px; margin-left: 4px; }
+.legend-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; margin-right: 5px; }
+.legend-dot.income { background: #4d79bd; }
+.legend-dot.expense { background: #d5a66f; }
+
+.activity-card { min-height: 390px; padding: 20px 18px 12px; }
+.card-menu { width: 28px; height: 28px; color: #9da6b4 !important; }
+.card-menu svg { width: 16px; }
+.activity-list { margin-top: 10px !important; }
+.activity-item { min-height: 78px; border-bottom: 1px solid #f0f3f6; padding: 8px 4px !important; }
+.activity-icon { width: 38px; height: 38px; min-width: 38px !important; display: grid; place-items: center; border-radius: 8px; background: #f2f5f9; color: #71839a; margin-right: 10px; }
+.activity-icon svg { width: 18px; }
+.activity-item .MuiListItemText-primary { color: #425165; font-size: 10px; font-weight: 700; margin-bottom: 5px; }
+.activity-detail { display: flex; flex-direction: column; color: #9ba5b3; font-size: 9px; line-height: 1.5; }
+.activity-detail span:last-child { color: #b3bac5; font-size: 8px; margin-top: 2px; }
+.view-all { height: 38px; width: 100%; color: #5d779f !important; text-transform: none !important; justify-content: space-between !important; font-size: 9px !important; margin-top: 4px !important; padding: 0 5px !important; }
+.view-all svg { width: 15px; }
+
+.bottom-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.75fr); gap: 14px; }
+.task-card,.quick-card { min-height: 125px; padding: 18px 20px; }
+.task-count { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #fff3e8; color: #d8864e; font-size: 10px !important; font-weight: 800 !important; }
+.task-progress { margin-top: 22px; }
+.task-progress > div { display: flex; justify-content: space-between; color: #8a96a6; font-size: 9px; margin-bottom: 8px; }
+.task-progress .MuiLinearProgress-root { height: 6px; border-radius: 10px; background: #edf1f5; }
+.task-progress .MuiLinearProgress-bar { border-radius: 10px; background: #557ab1; }
+.quick-links { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 12px; }
+.quick-links button { justify-content: flex-start; height: 35px; color: #66758a; background: #f8fafc; border: 1px solid #edf1f5; border-radius: 6px; text-transform: none; font-size: 9px; padding: 0 9px; }
+.quick-links button svg { width: 15px; color: #7c91ae; }
